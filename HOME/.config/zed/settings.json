@@ -1,4 +1,9 @@
 {
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    }
+  },
   "project_panel": {
     "dock": "left"
   },
@@ -31,4 +36,12 @@
   "vertical_scroll_margin": 8,
   "scroll_beyond_last_line": "vertical_scroll_margin",
   "vim_mode": true,
+  "context_servers": {
+    "Neon": {
+      "source": "custom",
+      "type": "http",
+      "url": "https://mcp.neon.tech/mcp",
+      "headers": {}
+    }
+  },
 }

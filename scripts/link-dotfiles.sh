@@ -59,8 +59,8 @@ link_manual() {
   link_cfg oh-my-posh
   
   # link_cfg alacritty
-  link_cfg ghostty
-  # link_cfg wezterm
+  # link_cfg ghostty
+  link_cfg wezterm
 
   echo "Dotfiles linked manually"
 }

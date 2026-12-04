@@ -7,11 +7,6 @@ setup_flathub() {
   echo "Flathub remote added"
 }
 
-install_zen_browser() {
-  flatpak install flathub app.zen_browser.zen
-  echo "Zen browser installed"
-}
-
 install_discord() {
   flatpak install flathub com.discordapp.Discord
   echo "Discord installed"
@@ -19,6 +14,5 @@ install_discord() {
 
 # ---------------------------------------------------------------------------
 setup_flathub
-install_zen_browser
-install_discord
+# install_discord
 # ---------------------------------------------------------------------------

@@ -3,37 +3,35 @@
 set -e
 
 enable_copr() {
-  # sudo dnf -y copr enable alternateved/eza
   sudo dnf -y copr enable lihaohong/yazi
-  # sudo dnf -y copr enable agriffis/neovim-nightly
-  sudo dnf -y copr enable scottames/ghostty
+  sudo dnf -y copr enable wezfurlong/wezterm-nightly
 }
 
 install_dnf_packages() {
   dnf_packages=(
     # Terminal
     zsh eza zoxide man tldr fzf yazi wl-clipboard
-    
+
     # Development Tools
-    neovim
+    neovim zed codex
 
     # Compilers/Interpreters
     nodejs
     
     # Apps
-    libreoffice transmission ghostty
+    transmission wezterm
     
     # Gnome
     gnome-tweaks gnome-extensions-app
 
-    # WM Tools
-    #rofi alacritty waybar cliphist grim slurp mako libnotify playerctl
+    # WM
+    sway noctalia # cliphist grim slurp libnotify playerctl
 
     # Fonts
   )
 
   sudo dnf -y upgrade
-  sudo dnf -y install "${dnf_packages[@]}"
+  sudo dnf -y install "${dnf_packages[@]}" --skip-unavailable
 
   echo "Fedora packages installed"
 }

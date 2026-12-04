@@ -1,30 +1,37 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
+
+font_dir="/usr/local/share/fonts/jetbrains-nerd"
 
 install_jetbrains_nerd_font() {
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
 
-  curl -L -o "$tmp/JetBrainsMono.zip" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
+  curl -fL --retry 3 -o "$tmp/JetBrainsMono.zip" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
 
   unzip -q "$tmp/JetBrainsMono.zip" -d "$tmp"
 
-  sudo mkdir -p /usr/local/share/fonts/jetbrains-nerd
-  sudo rm -rf /usr/local/share/fonts/jetbrains-nerd/*
-  sudo mv "$tmp"/*.ttf /usr/local/share/fonts/jetbrains-nerd/
+  sudo install -d -m 755 "$font_dir"
+  sudo install -m 644 "$tmp"/*.ttf "$font_dir/"
 
-  # sudo mkdir -p ~/.local/share/fonts/jetbrains-nerd
-  # sudo rm -rf ~/.local/share/fonts/jetbrains-nerd/*
-  # sudo mv "$tmp"/*.ttf ~/.local/share/fonts/jetbrains-nerd/
-
-  # sudo fc-cache -fv >/dev/null
+  if command -v restorecon >/dev/null 2>&1; then
+    sudo restorecon -R "$font_dir"
+  fi
 
   echo "JetBrains Mono Nerd Font installed"
 }
 
 cache_fonts() {
+  # Refresh the system cache too; it takes precedence over the user cache.
+  sudo fc-cache -fv "$font_dir"
   fc-cache -fv
+
+  if ! fc-match -f '%{family}\n' 'JetBrainsMono Nerd Font Mono' | grep -Fq 'JetBrainsMono Nerd Font Mono'; then
+    echo "JetBrains Mono Nerd Font is not available after refreshing the font cache" >&2
+    return 1
+  fi
+
   echo "Fonts have been successfully cached"
 }
 
