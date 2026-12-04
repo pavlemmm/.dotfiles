@@ -40,6 +40,7 @@
     gdm.enable = true;
   };
 
+
   ############################################################
   # Desktop environments and WMs
   ############################################################
@@ -54,7 +55,7 @@
   programs.sway.enable = true;
 
   # Enable the Hyprland Window Manager
-  programs.hyprland.enable = true;
+  # programs.hyprland.enable = true;
 
   ############################################################
   # Portals (file pickers, screen sharing, etc.)
@@ -111,7 +112,7 @@
 
   # services.openssh.enable = true;
   # services.openssh.settings.PasswordAuthentication = true;
-  services.tailscale.enable = true;
+  # services.tailscale.enable = true;
 
   ############################################################
   # Other services
@@ -122,4 +123,8 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Keyring
+  services.gnome.gnome-keyring.enable = true;
+  programs.seahorse.enable = true;
 }

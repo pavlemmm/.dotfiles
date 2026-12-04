@@ -29,12 +29,12 @@
     ############################
     # LSPs
     lua-language-server
-    typescript-language-server
+    # typescript-language-server
     pyright
-    clang-tools
-    nil
-    tailwindcss-language-server
-    emmet-ls
+    # clang-tools
+    # nil
+    # tailwindcss-language-server
+    # emmet-ls
 
     # Compilers/Interpreters
     gcc
@@ -46,8 +46,8 @@
     # Web Browsers
     ############################
     # chromium
-    librewolf
-    brave
+    # librewolf
+    brave-origin
 
     ############################
     # Desktop applications
@@ -87,11 +87,6 @@
     # Window manager utilities
     ############################
     noctalia-shell
-    # xwayland-satellite
-
-    # screenshot utils
-    grim
-    slurp
 
     ############################
     # Desktop environment utilities
@@ -106,8 +101,6 @@
     # mission-center # system monitor replacement for WMs
   ];
 
-  services.gnome.gnome-keyring.enable = true;
-  programs.seahorse.enable = true;
 
   ############################
   # Fonts
@@ -126,6 +119,10 @@
       nerd-fonts.jetbrains-mono
     ];
   };
+
+  ############################
+  # Programs
+  ############################
 
   programs.steam = {
     enable = true;
