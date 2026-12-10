@@ -37,7 +37,8 @@
     # ly.x11Support = false;
     # sddm.enable = true;
     # sddm.wayland.enable = true;
-    gdm.enable = true;
+    # gdm.enable = true;
+    pantheon.enable = true;
   };
 
 
@@ -46,13 +47,16 @@
   ############################################################
 
   # Enable the GNOME Desktop Environment
-  services.desktopManager.gnome.enable = true;
+  # services.desktopManager.gnome.enable = true;
+
+  # Enable the Pantheon Desktop Environment
+  services.desktopManager.pantheon.enable = true;
 
   # Enable the KDE Plasma Desktop Environment
   # services.desktopManager.plasma6.enable = true;
   
   # Enable the Sway Window Manager
-  programs.sway.enable = true;
+  # programs.sway.enable = true;
 
   # Enable the Hyprland Window Manager
   # programs.hyprland.enable = true;
@@ -66,7 +70,7 @@
     # wlr.enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-gnome
+      # xdg-desktop-portal-gnome
     ];
     config.common.default = [ "gtk" ];
   };
@@ -125,6 +129,6 @@
   services.printing.enable = true;
 
   # Keyring
-  services.gnome.gnome-keyring.enable = true;
-  programs.seahorse.enable = true;
+  # services.gnome.gnome-keyring.enable = true;
+  # programs.seahorse.enable = true;
 }

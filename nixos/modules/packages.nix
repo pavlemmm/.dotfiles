@@ -10,16 +10,15 @@
     # IDEs and Tools
     ############################
     # Terminals
-    wezterm
+    # wezterm
     # ghostty
     # alacritty
 
     # IDEs
     neovim
+    # tmux
     zed-editor
-    # code-cursor
-    tmux
-    # vscode
+    vscode
 
     # Dev Tools
     codex
@@ -81,18 +80,17 @@
     exfatprogs # mkfs.exfat tool
     wl-clipboard # wayland clipboard
     # libnotify # lib for sending notifications
-    tldr # simpler man pages
 
     ############################
     # Window manager utilities
     ############################
-    noctalia-shell
+    # noctalia-shell
 
     ############################
     # Desktop environment utilities
     ############################
     # Gnome
-    gnome-tweaks
+    # gnome-tweaks
 
     # KDE
     # qalculate-qt # qt calculator
