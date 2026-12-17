@@ -2,6 +2,7 @@ input {
     touchpad {
         tap
         natural-scroll
+        dwt
     }
 
     keyboard {

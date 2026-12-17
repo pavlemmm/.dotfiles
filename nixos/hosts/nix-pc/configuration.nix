@@ -13,6 +13,15 @@
 
   # Host-specific configuration
   networking.hostName = "nix-pc";
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_3;
+
+  # Suspend is unreliable on the Inspiron 15 3535.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "lock";
+    HandleLidSwitchExternalPower = "lock";
+    HandleLidSwitchDocked = "lock";
+  };
+  systemd.sleep.settings.Sleep.AllowSuspend = false;
 
   # DO NOT change after first install unless you know what you're doing
   # This value determines the NixOS release from which the default

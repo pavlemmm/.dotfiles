@@ -1,0 +1,13 @@
+[colors]
+background = '#131315'
+foreground = '#e4e2e3'
+
+cursor_bg = '#ffffff'
+cursor_fg = '#131315'
+cursor_border = '#ffffff'
+
+selection_bg = '#424753'
+selection_fg = '#e4e2e3'
+
+ansi = ['#2a2a2a', '#ff7272', '#9bff7f', '#ffe372', '#f2f2f2', '#424753', '#ffffff', '#eff4ff']
+brights = ['#595c62', '#ff9f9f', '#b9ffa5', '#ffeda5', '#ffffff', '#ffffff', '#ffffff', '#f8faff']

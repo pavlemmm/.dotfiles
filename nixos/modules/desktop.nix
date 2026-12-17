@@ -35,12 +35,12 @@
   services.displayManager = {
     # ly.enable = true;
     # ly.x11Support = false;
-    # sddm.enable = true;
-    # sddm.wayland.enable = true;
-    # gdm.enable = true;
-    pantheon.enable = true;
+    dux-greeter = {
+      enable = true;
+      compositor.name = "niri";
+      configHome = "/home/pavlem";
+    };
   };
-
 
   ############################################################
   # Desktop environments and WMs
@@ -50,16 +50,17 @@
   # services.desktopManager.gnome.enable = true;
 
   # Enable the Pantheon Desktop Environment
-  services.desktopManager.pantheon.enable = true;
-
-  # Enable the KDE Plasma Desktop Environment
-  # services.desktopManager.plasma6.enable = true;
+  # services.desktopManager.pantheon.enable = true;
   
   # Enable the Sway Window Manager
   # programs.sway.enable = true;
 
   # Enable the Hyprland Window Manager
   # programs.hyprland.enable = true;
+
+  # Enable the Niri Window Manager
+  programs.niri.enable = true;
+  programs.niri.useNautilus = false;
 
   ############################################################
   # Portals (file pickers, screen sharing, etc.)

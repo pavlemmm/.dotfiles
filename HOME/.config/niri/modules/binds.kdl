@@ -1,46 +1,49 @@
 binds {
     // Mod+Shift+Slash { show-hotkey-overlay; }
 
-    Mod+RETURN hotkey-overlay-title="Open a Terminal" { spawn "ghostty"; }
-
-    // Noctalia
-
-    Mod+A { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
-    Mod+T { spawn "noctalia-shell" "ipc" "call" "nightLight" "toggle"; }
-    Mod+V { spawn "noctalia-shell" "ipc" "call" "launcher" "clipboard"; }
-    Mod+ESCAPE { spawn "noctalia-shell" "ipc" "call" "sessionMenu" "toggle"; }
-    Mod+PERIOD { spawn "noctalia-shell" "ipc" "call" "launcher" "emoji"; }
-    Mod+SEMICOLON { spawn "noctalia-shell" "ipc" "call" "controlCenter" "toggle"; }
-    Mod+Shift+SEMICOLON { spawn "noctalia-shell" "ipc" "call" "settings" "toggle"; }
-
-    XF86AudioRaiseVolume { spawn "noctalia-shell" "ipc" "call" "volume" "increase"; }
-    XF86AudioLowerVolume { spawn "noctalia-shell" "ipc" "call" "volume" "decrease"; }
-    XF86AudioMute { spawn "noctalia-shell" "ipc" "call" "volume" "muteOutput"; }
-    XF86AudioMicMute { spawn "noctalia-shell" "ipc" "call" "volume" "muteInput"; }
-    XF86MonBrightnessUp { spawn "noctalia-shell" "ipc" "call" "brightness" "increase"; }
-    XF86MonBrightnessDown { spawn "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
-    XF86AudioPlay allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "playPause"; }
-    XF86AudioStop allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "stop"; }
-    XF86AudioPrev allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "previous"; }
-    XF86AudioNext allow-when-locked=true { spawn "noctalia-shell" "ipc" "call" "media" "next"; }
+    Mod+RETURN hotkey-overlay-title="Open a Terminal" { spawn "wezterm"; }
 
     // DMS
 
-    // Mod+A hotkey-overlay-title="Run an Application" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
-    // Mod+T hotkey-overlay-title="Toggle Night-Light" { spawn "dms" "ipc" "call" "night" "toggle"; }
-    // Mod+V hotkey-overlay-title="Clipboard Menu" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
-    // Mod+ESCAPE hotkey-overlay-title="Power Menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+A hotkey-overlay-title="Run an Application" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+T hotkey-overlay-title="Toggle Night-Light" { spawn "dms" "ipc" "call" "night" "toggle"; }
+    Mod+V hotkey-overlay-title="Clipboard Menu" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+ESCAPE hotkey-overlay-title="Power Menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+PERIOD hotkey-overlay-title="Emoji Picker" { spawn "dms" "ipc" "call" "spotlight" "openQuery" ":"; }
+    Mod+SEMICOLON hotkey-overlay-title="Control Center" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+Shift+SEMICOLON hotkey-overlay-title="Shell Settings" { spawn "dms" "ipc" "call" "settings" "toggle"; }
 
-    // XF86AudioRaiseVolume { spawn "dms" "ipc" "call" "audio" "increment"; }
-    // XF86AudioLowerVolume { spawn "dms" "ipc" "call" "audio" "decrement"; }
-    // XF86AudioMute { spawn "dms" "ipc" "call" "audio" "mute"; }
-    // XF86AudioMicMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
-    // XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment"; }
-    // XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement"; }
-    // XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
-    // XF86AudioStop allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "stop"; }
-    // XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
-    // XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioRaiseVolume { spawn "dms" "ipc" "call" "audio" "increment"; }
+    XF86AudioLowerVolume { spawn "dms" "ipc" "call" "audio" "decrement"; }
+    XF86AudioMute { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    XF86MonBrightnessUp { spawn "dms" "ipc" "call" "brightness" "increment"; }
+    XF86MonBrightnessDown { spawn "dms" "ipc" "call" "brightness" "decrement"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioStop allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+
+    // Noctalia
+
+    // Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    // Mod+T { spawn "noctalia" "msg" "nightlight-toggle"; }
+    // Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    // Mod+ESCAPE { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    // Mod+PERIOD { spawn "noctalia" "msg" "panel-toggle" "launcher" "/emo"; }
+    // Mod+SEMICOLON { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    // Mod+Shift+SEMICOLON { spawn "noctalia" "msg" "settings-toggle"; }
+
+    // XF86AudioRaiseVolume { spawn "noctalia" "msg" "volume-up"; }
+    // XF86AudioLowerVolume { spawn "noctalia" "msg" "volume-down"; }
+    // XF86AudioMute { spawn "noctalia" "msg" "volume-mute"; }
+    // XF86AudioMicMute { spawn "noctalia" "msg" "mic-mute"; }
+    // XF86MonBrightnessUp { spawn "noctalia" "msg" "brightness-up"; }
+    // XF86MonBrightnessDown { spawn "noctalia" "msg" "brightness-down"; }
+    // XF86AudioPlay allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    // XF86AudioStop allow-when-locked=true { spawn "noctalia" "msg" "media" "stop"; }
+    // XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
+    // XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
 
     Mod+O repeat=false { toggle-overview; }
     Mod+W repeat=false { close-window; }
@@ -98,7 +101,7 @@ binds {
     Mod+Shift+EQUAL { switch-preset-window-height; }
     Mod+Shift+MINUS { switch-preset-window-height-back; }
 
-    Mod+SPACE { maximize-column; }
+    Mod+SPACE { maximize-window-to-edges; }
     Mod+Shift+SPACE { fullscreen-window; }
 
     Mod+I { center-column; }
@@ -109,12 +112,8 @@ binds {
 
     Mod+TAB { toggle-column-tabbed-display; }
 
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
-    Shift+Print { screenshot; }
-    Ctrl+Shift+Print { screenshot-screen write-to-disk=false; }
-    Alt+Shift+Print { screenshot-window write-to-disk=false; }
+    Print repeat=false { spawn-sh "dms screenshot --dir \"$HOME/Pictures/Screenshots\""; }
+    Ctrl+Print repeat=false { spawn-sh "dms screenshot full --dir \"$HOME/Pictures/Screenshots\""; }
 
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; } // toggle allow apps to block niri binds
     // Mod+Shift+ESC { quit; }

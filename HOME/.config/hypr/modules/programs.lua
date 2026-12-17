@@ -1,5 +1,5 @@
 local programs = {
-  terminal = "wezterm",
+  terminal = "kgx",
   browser = "brave"
 }
 return programs

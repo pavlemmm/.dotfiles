@@ -17,6 +17,8 @@ require("tokyonight").setup({
   -- lualine_bold = true,
 })
 
+require("base46").setup({})
+
 -- require("catppuccin").setup({
 --   flavour = "mocha",
 --   -- transparent_background = true,
@@ -32,4 +34,4 @@ require("tokyonight").setup({
 --   },
 -- })
 
-vim.cmd("colorscheme tokyonight")
+vim.cmd.colorscheme("tokyonight")

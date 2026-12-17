@@ -16,9 +16,9 @@ include "modules/binds.kdl"
 // AUTOSTART
 include "modules/autostart.kdl"
 
-// NOCTALIA
-include "./noctalia.kdl"
-
-// DMS
-// include "dms/colors.kdl"
-
+// DMS Include Configs
+include "dms/colors.kdl"
+include "dms/layout.kdl"
+include "dms/windowrules.kdl"
+include "dms/cursor.kdl"
+include "dms/outputs.kdl"

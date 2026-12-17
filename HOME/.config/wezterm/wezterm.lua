@@ -7,10 +7,10 @@ return {
 
   -- Padding
   window_padding = {
-    left = 6,
-    right = 6,
-    top = 6,
-    bottom = 6,
+    left = 12,
+    right = 12,
+    top = 12,
+    -- bottom = 12,
   },
 
   -- Window
@@ -19,7 +19,7 @@ return {
   hide_tab_bar_if_only_one_tab = true,
 
   -- Opacity
-  -- window_background_opacity = 0.8,
+  window_background_opacity = 0.8,
 
   -- Resize overlay
   -- enable_scroll_bar = false,
@@ -27,6 +27,6 @@ return {
   -- Performance / behavior
   -- front_end = "WebGpu",
 
-  -- Theme (Noctalia - custom)
-  color_scheme = "Noctalia",
+  -- Theme
+  color_scheme = "dank-theme"
 }

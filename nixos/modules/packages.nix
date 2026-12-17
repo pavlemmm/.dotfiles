@@ -10,17 +10,18 @@
     # IDEs and Tools
     ############################
     # Terminals
-    # wezterm
+    wezterm
     # ghostty
     # alacritty
 
     # IDEs
     neovim
     # tmux
-    zed-editor
+    # zed-editor
     vscode
 
     # Dev Tools
+    chatgpt
     codex
 
     ############################
@@ -29,7 +30,7 @@
     # LSPs
     lua-language-server
     # typescript-language-server
-    pyright
+    # pyright
     # clang-tools
     # nil
     # tailwindcss-language-server
@@ -54,8 +55,10 @@
     # gimp
     # krita
     pinta
+    obsidian
     # gparted
-    onlyoffice-desktopeditors
+    # onlyoffice-desktopeditors
+    euro-office-desktopeditors
     discord
     transmission_4-gtk
     vlc
@@ -65,6 +68,7 @@
     # CLI utilities
     ############################
     git
+    gh # github cli
     ripgrep
     unzip
     yazi
@@ -74,21 +78,30 @@
     eza
     fastfetch
     bat # better cat cmd
-    btop-rocm # better top, rocm=amd cuda=nvidia
     efibootmgr # efi boot tool
     unar # unzip rar, zip, gzip, tar, 7z
     exfatprogs # mkfs.exfat tool
     wl-clipboard # wayland clipboard
-    # libnotify # lib for sending notifications
 
     ############################
     # Window manager utilities
     ############################
-    # noctalia-shell
+    # Dux
+    dux-shell
+    dux-gop # dux top
+    power-profiles-daemon # battery display for dux
+    quickshell
+    adw-gtk3 # for gtk
+    adwaita-icon-theme # for icons, cursor
+    matugen # for theming
+
+
 
     ############################
     # Desktop environment utilities
     ############################
+    dconf-editor
+
     # Gnome
     # gnome-tweaks
 
@@ -99,10 +112,24 @@
     # mission-center # system monitor replacement for WMs
   ];
 
+  ############################
+  # Programs
+  ############################
+
+  programs.dux-files.enable = true;
+  programs.dux-search.enable = true;
+
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+  };
+
+  programs.zsh.enable = true;
 
   ############################
   # Fonts
   ############################
+
   fonts = {
     fontconfig.defaultFonts = {
         serif = [ "Noto Serif" ];
@@ -117,15 +144,4 @@
       nerd-fonts.jetbrains-mono
     ];
   };
-
-  ############################
-  # Programs
-  ############################
-
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-  };
-
-  programs.zsh.enable = true;
 }
