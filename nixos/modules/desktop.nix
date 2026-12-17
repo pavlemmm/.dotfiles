@@ -28,6 +28,9 @@
     };
   };
 
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
+
   ############################################################
   # Display manager
   ############################################################
@@ -94,9 +97,6 @@
     # Qt and KDE apps styling and fix
     # QT_QPA_PLATFORMTHEME = "qt6ct";
     # XDG_MENU_PREFIX = "plasma-";
-
-    # Cursor
-    XCURSOR_SIZE = "20";
   };
 
   ############################################################

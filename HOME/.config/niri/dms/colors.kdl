@@ -11,8 +11,8 @@ layout {
     }
 
     border {
-        active-color   "#929092"
-        inactive-color "#82808200"
+        active-color   "#ffffff"
+        inactive-color "#929092"
         urgent-color   "#ffb4ab"
     }
 

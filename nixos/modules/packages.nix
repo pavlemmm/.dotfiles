@@ -89,7 +89,6 @@
     # Dux
     dux-shell
     dux-gop # dux top
-    power-profiles-daemon # battery display for dux
     quickshell
     adw-gtk3 # for gtk
     adwaita-icon-theme # for icons, cursor
