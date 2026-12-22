@@ -12,7 +12,6 @@
     # Terminals
     wezterm
     # ghostty
-    # alacritty
 
     # IDEs
     neovim

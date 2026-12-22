@@ -137,9 +137,7 @@
    ```bash
    ~/.dotfiles/scripts/nixos/link-nixos.sh nix-pc
    ```
-   This script:
-   - replaces `/etc/nixos` with a symlink to `~/.dotfiles/nixos`
-   - regenerates `hosts/nix-pc/hardware-configuration.nix`
+   The script checks that the host evaluates, saves the previous config in a unique `/etc/nixos.backup.*/nixos` location, and links `/etc/nixos` to the repo. Review the host's hardware configuration separately before rebuilding on new hardware.
 
 4. **Rebuild from the flake**
    ```bash

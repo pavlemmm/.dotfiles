@@ -47,7 +47,6 @@ link_manual() {
 
   link_cfg dms
   link_cfg dfiles
-  # link_cfg noctalia
   # link_cfg dconf
   
   link_cfg nvim
@@ -60,7 +59,6 @@ link_manual() {
   link_cfg oh-my-posh
   
   link_cfg wezterm
-  # link_cfg alacritty
   # link_cfg ghostty
 
   echo "Dotfiles linked manually"

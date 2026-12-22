@@ -1,19 +1,43 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 HOST="${1:-$(hostname)}"
-SRC="$HOME/.dotfiles/nixos"
+SRC="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../nixos" && pwd -P)"
 DST="/etc/nixos"
 
-# Check if SRC exists
-[ -d "$SRC" ] || { echo "Missing: $SRC"; exit 1; }
+if [[ ! "$HOST" =~ ^[[:alnum:]][[:alnum:]_-]*$ ]]; then
+  printf 'Invalid NixOS host name: %s\n' "$HOST" >&2
+  exit 1
+fi
 
-# Link /etc/nixos -> repo
-sudo rm -rf "$DST"
-sudo ln -sf "$SRC" "$DST"
+if ! nix eval --raw "$SRC#nixosConfigurations.$HOST.config.networking.hostName" >/dev/null; then
+  printf 'Could not evaluate NixOS host %s in %s.\n' "$HOST" "$SRC" >&2
+  exit 1
+fi
 
-# Generate hardware config
-sudo nixos-generate-config --show-hardware-config > "$SRC/hosts/$HOST/hardware-configuration.nix"
+if [[ -L "$DST" && "$(readlink -f -- "$DST")" == "$SRC" ]]; then
+  printf 'Already linked: %s -> %s\n' "$DST" "$SRC"
+else
+  backup=""
+  if [[ -e "$DST" || -L "$DST" ]]; then
+    backup_dir="$(sudo mktemp -d -- "$DST.backup.XXXXXXXX")"
+    backup="$backup_dir/nixos"
+    sudo mv -T -- "$DST" "$backup"
+    printf 'Previous configuration saved at %s\n' "$backup"
+  fi
 
-echo "Done. Rebuild with:"
-echo "sudo nixos-rebuild switch --flake /etc/nixos#${HOST}"
+  if ! sudo ln -sT -- "$SRC" "$DST"; then
+    if [[ -n "$backup" ]]; then
+      if sudo mv -nT -- "$backup" "$DST" &&
+         ! sudo test -e "$backup" && ! sudo test -L "$backup"; then
+        printf 'Restored the previous configuration at %s.\n' "$DST" >&2
+      else
+        printf 'The previous configuration is still at %s.\n' "$backup" >&2
+      fi
+    fi
+    exit 1
+  fi
+  printf 'Linked %s -> %s\n' "$DST" "$SRC"
+fi
+
+printf 'Rebuild with sudo nixos-rebuild switch --flake %s#%s\n' "$DST" "$HOST"
