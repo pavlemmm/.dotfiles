@@ -28,8 +28,9 @@
     };
   };
 
-  services.power-profiles-daemon.enable = true;
-  services.upower.enable = true;
+  # For battery info
+  #services.power-profiles-daemon.enable = true;
+  #services.upower.enable = true;
 
   ############################################################
   # Display manager
@@ -40,7 +41,7 @@
     # ly.x11Support = false;
     dux-greeter = {
       enable = true;
-      compositor.name = "niri";
+      compositor.name = "hyprland";
       configHome = "/home/pavlem";
     };
   };
@@ -59,11 +60,11 @@
   # programs.sway.enable = true;
 
   # Enable the Hyprland Window Manager
-  # programs.hyprland.enable = true;
+  programs.hyprland.enable = true;
 
   # Enable the Niri Window Manager
-  programs.niri.enable = true;
-  programs.niri.useNautilus = false;
+  # programs.niri.enable = true;
+  # programs.niri.useNautilus = false; # to use other file picker
 
   ############################################################
   # Portals (file pickers, screen sharing, etc.)
@@ -90,13 +91,7 @@
     ELECTRON_OZONE_PLATFORM_HINT = "wayland"; # Electron
     MOZ_ENABLE_WAYLAND = "1"; # Firefox
     NIXOS_OZONE_WL = "1"; # Electron
-
-    # Java GUI fix
-    _JAVA_AWT_WM_NONREPARENTING = "1";
-
-    # Qt and KDE apps styling and fix
-    # QT_QPA_PLATFORMTHEME = "qt6ct";
-    # XDG_MENU_PREFIX = "plasma-";
+    _JAVA_AWT_WM_NONREPARENTING = "1"; # Java GUI fix
   };
 
   ############################################################
@@ -130,6 +125,5 @@
   services.printing.enable = true;
 
   # Keyring
-  # services.gnome.gnome-keyring.enable = true;
-  # programs.seahorse.enable = true;
+  services.gnome.gnome-keyring.enable = true;
 }

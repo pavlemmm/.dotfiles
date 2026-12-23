@@ -7,12 +7,16 @@ setup_flathub() {
   echo "Flathub remote added"
 }
 
+# ---------------------------------------------------------------------------
+setup_flathub
+# ---------------------------------------------------------------------------
+
+## INSTALLATION EXAMPLE
 install_discord() {
   flatpak install flathub com.discordapp.Discord
   echo "Discord installed"
 }
 
 # ---------------------------------------------------------------------------
-setup_flathub
 # install_discord
 # ---------------------------------------------------------------------------

@@ -44,9 +44,9 @@
     ############################
     # Web Browsers
     ############################
+    brave-origin
     # chromium
     # librewolf
-    brave-origin
 
     ############################
     # Desktop applications
@@ -93,12 +93,10 @@
     adwaita-icon-theme # for icons, cursor
     matugen # for theming
 
-
-
     ############################
     # Desktop environment utilities
     ############################
-    dconf-editor
+    # dconf-editor
 
     # Gnome
     # gnome-tweaks
