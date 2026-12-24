@@ -29,10 +29,7 @@
   # programs.sway.enable = true;
 
   # Enable the Hyprland Window Manager
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
+  programs.hyprland.enable = true
 
   # Enable the Niri Window Manager
   # programs.niri.enable = true;

@@ -26,10 +26,11 @@ hl.config({
     },
 
     groupbar = {
-      render_titles = false,
-      indicator_height = 2,
-      gaps_out = 1,
-      gaps_in = 12,
+      -- render_titles = false,
+      font_size = 12,
+      indicator_height = 1,
+      gaps_out = 0,
+      gaps_in = 0,
       keep_upper_gap = false,
       col = {
         active = "rgb(bc8cff)",

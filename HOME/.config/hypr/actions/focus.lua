@@ -13,8 +13,8 @@ local function rowOrTab(direction, tab)
   end
 end
 
-focus.down = rowOrTab("d", hl.dsp.group.next())
-focus.up = rowOrTab("u", hl.dsp.group.prev())
+focus.down = rowOrTab("d", hl.dsp.group.prev())
+focus.up = rowOrTab("u", hl.dsp.group.next())
 
 local floating = hl.dsp.window.cycle_next({ floating = true, tiled = false })
 local tiled = hl.dsp.window.cycle_next({ floating = false, tiled = true })

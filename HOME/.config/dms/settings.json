@@ -38,10 +38,21 @@
         {
           "id": "workspaceSwitcher",
           "enabled": true,
-          "workspaceIndicatorStyle": "dots",
-          "workspaceIndicatorCompact": true,
+          "workspaceIndicatorStyle": "cards",
+          "workspaceIndicatorCompact": false,
           "showWorkspaceIndex": false,
-          "showWorkspaceApps": false
+          "showWorkspaceApps": true,
+          "showWorkspaceName": false,
+          "workspaceAppIconSizeOffset": 0,
+          "workspaceIndicatorRoundness": -1,
+          "showSpecialWorkspaces": true,
+          "groupWorkspaceApps": true,
+          "groupActiveWorkspaceApps": false,
+          "workspaceActiveAppHighlightEnabled": false,
+          "workspaceUnfocusedAppsFullOpacity": false,
+          "showOccupiedWorkspacesOnly": false,
+          "showWorkspacePadding": false,
+          "background": false
         },
         {
           "id": "focusedWindow",
@@ -487,6 +498,20 @@
     },
     "dms_qr_generator": {
       "allowWithoutTrigger": false
+    }
+  },
+  "osdWorkspaceEnabled": false,
+  "osdKeyboardLayoutEnabled": true,
+  "osdPowerProfileEnabled": false,
+  "osdMediaPlaybackEnabled": false,
+  "workspaceNameIcons": {
+    "magic": {
+      "type": "icon",
+      "value": "remove"
+    },
+    "special": {
+      "type": "icon",
+      "value": "remove"
     }
   }
 }

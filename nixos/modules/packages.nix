@@ -62,6 +62,7 @@
     transmission_4-gtk
     vlc
     viber
+    bitwarden-desktop
 
     ############################
     # CLI utilities
@@ -88,6 +89,8 @@
     # Dux
     dux-shell
     dux-gop # dux top
+    dux-files
+    dux-search
     quickshell
     adw-gtk3 # for gtk
     adwaita-icon-theme # for icons, cursor
@@ -111,9 +114,6 @@
   ############################
   # Programs
   ############################
-
-  programs.dux-files.enable = true;
-  programs.dux-search.enable = true;
 
   programs.gamemode.enable = true;
   programs.steam = {

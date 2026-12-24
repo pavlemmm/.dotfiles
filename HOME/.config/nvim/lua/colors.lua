@@ -17,7 +17,7 @@ require("tokyonight").setup({
   -- lualine_bold = true,
 })
 
-require("base46").setup({})
+-- require("base46").setup({})
 
 -- require("catppuccin").setup({
 --   flavour = "mocha",

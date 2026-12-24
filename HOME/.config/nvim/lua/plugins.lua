@@ -16,7 +16,7 @@ vim.pack.add({
 
   -- COLORS
   "https://github.com/folke/tokyonight.nvim",
-  "https://github.com/duxlabs-dev/base46",
+  -- "https://github.com/duxlabs-dev/base46", -- for dms
   -- "https://github.com/catppuccin/nvim.git",
   -- "https://github.com/rose-pine/neovim.git",
 

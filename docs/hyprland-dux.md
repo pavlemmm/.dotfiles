@@ -21,8 +21,8 @@ Putanje su relativne u odnosu na `HOME/.config/hypr/`.
 | Prečica | Radnja |
 | --- | --- |
 | Win + O | Dux Overview |
-| Win + Tab | Spoji redove fokusirane kolone u tabove ili vrati tabove u redove |
-| Win + J / K | Sledeći ili prethodni tab, inače red ispod ili iznad |
+| Win + Tab | Grupisanje fokusirane kolone sa više redova ili celog workspace-a iz samostalnog prozora. Ponovni pritisak razgrupiše tabove |
+| Win + J / K | Prethodni / sledeći tab u grupi, inače red ispod / iznad |
 | Win + H / L | Fokus levo ili desno izvan grupe |
 | Win + [ ili Win + ] | Pomeri prozor levo ili desno, uz ulazak u grupu ili izlazak iz nje |
 | Win + D / F | Sledeći ili prethodni workspace |
@@ -33,7 +33,20 @@ Putanje su relativne u odnosu na `HOME/.config/hypr/`.
 
 Plus označava taster `=` / `+`. Drži taster za ponavljanje promena u pikselima. Širina kolone prelazi za jedan korak po pritisku.
 
-`actions/column_group.lua` koristi redosled iz `window.layout.column.windows`. Ako kolona već sadrži grupe, Win + Tab spaja njihove tabove u jednu grupu. Pri razgrupisavanju svaki tab dobija svoj red. Ranije podešene visine i granice između starih grupa se ne pamte. Za samostalan prozor ostaje ugrađeni `group.toggle()`.
+**Win + Tab** radi iz tiled prozora van fullscreen i maximized režima. Ako je u fokusiranoj koloni više redova, spaja samo njih. U grupisanoj koloni isti taster vraća svaki tab u zaseban red. Ako je fokus na samostalnom prozoru, spaja sve tiled prozore workspace-a sleva nadesno, uključujući one van ekrana. Floating prozore preskače.
+
+Za grupu celog workspace-a `actions/column_group.lua` pamti raspored redova i postojeće grupe dok se ne promeni sastav ili redosled tabova. Ako se promene, svaki tab dobija svoju kolonu. Tačne širine i visine se ne čuvaju. Posle ponovnog učitavanja konfiguracije gubi se podatak o poreklu grupe pa se postojeće grupe otvaraju kao redovi jedne kolone.
+
+Veličina naslova tabova podešava se u `modules/looks.lua` u bloku `group.groupbar`. Za veći tekst probaj `font_size = 11` i `height = 20`. Opcija `indicator_height` menja debljinu indikatora.
+
+### Povratak na prethodne prečice
+
+Commit `0fb0d18` čuva stanje u kojem Win + Tab grupiše samo kolonu. Za povratak iz korena repozitorijuma, ako nema kasnijih izmena koje želiš da sačuvaš u ova dva fajla, pokreni
+
+```sh
+git restore --source=0fb0d18 -- HOME/.config/hypr/actions/column_group.lua HOME/.config/hypr/modules/binds.lua
+hyprctl reload
+```
 
 Za pregled workspace-ova koristi se Dux preko prečice Win + O.
 

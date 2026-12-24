@@ -1,5 +1,5 @@
 local prog = require("modules/programs")
-local toggleColumn = require("actions/column_group")
+local toggleGroup = require("actions/column_group")
 local focus = require("actions/focus")
 local window = require("actions/window")
 local moveToWorkspace = require("actions/move_to_workspace")
@@ -35,7 +35,7 @@ hl.bind("XF86AudioMute", dms("audio mute"), { locked = true })
 hl.bind("XF86AudioPlay", dms("mpris playPause"), { locked = true })
 
 -- Window Controls
-hl.bind(mainMod .. " + TAB", toggleColumn)
+hl.bind(mainMod .. " + TAB", toggleGroup)
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 

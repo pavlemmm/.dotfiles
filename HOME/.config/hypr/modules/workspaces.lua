@@ -17,7 +17,7 @@ hl.config({
   },
 
   group = {
-    auto_group = false
+    -- auto_group = false
   },
 
   gestures = {
