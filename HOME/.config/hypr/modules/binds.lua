@@ -4,7 +4,6 @@ local focus = require("actions/focus")
 local window = require("actions/window")
 local moveToWorkspace = require("actions/move_to_workspace")
 local dms = require("actions/dms")
-local overview = require("actions/overview")
 
 local mainMod = "SUPER"
 
@@ -15,7 +14,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(prog.fileManager))
 
 -- Dux Modular Shell
 hl.bind(mainMod .. " + A", dms("launcher toggle"))
-hl.bind(mainMod .. " + O", overview)
+hl.bind(mainMod .. " + O", dms("hypr toggleOverview"))
 hl.bind(mainMod .. " + T", dms("night toggle"))
 hl.bind(mainMod .. " + V", dms("clipboard toggle"))
 hl.bind(mainMod .. " + ESCAPE", dms("powermenu toggle"))
@@ -58,8 +57,8 @@ for i = 1, 10 do
 end
 
 -- Special workspace (scratchpad)
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("special"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:special" }))
 
 -- Scrolling Layout
 hl.bind(mainMod .. " + bracketleft", hl.dsp.window.move({ direction = "l", group_aware = true }))

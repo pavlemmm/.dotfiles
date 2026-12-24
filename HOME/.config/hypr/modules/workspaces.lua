@@ -16,6 +16,10 @@ hl.config({
     direction = "right",
   },
 
+  group = {
+    auto_group = false
+  },
+
   gestures = {
     scrolling = { move_snap_to_grid = false },
   },
