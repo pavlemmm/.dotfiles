@@ -1,6 +1,7 @@
 {
   "dmsWindowsFloatingSeeded": [
-    "niri"
+    "niri",
+    "hyprland"
   ],
   "configVersion": 42,
   "density": "comfortable",
@@ -468,5 +469,24 @@
   "spotlightSectionViewModes": {
     "plugin_calculator": "list"
   },
-  "matugenTemplateNiri": true
+  "matugenTemplateNiri": true,
+  "displayProfileAutoSelect": false,
+  "acSuspendTimeout": 5400,
+  "clipboardClickToPaste": true,
+  "clipboardEnterToPaste": true,
+  "launcherPluginOrder": [
+    "dms_power",
+    "dms_settings_search",
+    "dms_vpn",
+    "dms_clipboard_search",
+    "dms_qr_generator"
+  ],
+  "launcherPluginVisibility": {
+    "dms_clipboard_search": {
+      "allowWithoutTrigger": false
+    },
+    "dms_qr_generator": {
+      "allowWithoutTrigger": false
+    }
+  }
 }

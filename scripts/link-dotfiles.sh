@@ -40,9 +40,9 @@ link_manual() {
   link_home ".zshrc"
 
   ## ~/.config/*
-  link_cfg niri
+  # link_cfg niri
   # link_cfg sway
-  # link_cfg hypr
+  link_cfg hypr
   # link_cfg hyprun
 
   link_cfg dms

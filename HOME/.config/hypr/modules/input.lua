@@ -2,7 +2,7 @@ hl.config({
   input = {
     kb_layout = "us,rs,rs",
     kb_variant = ",latin,",
-    kb_options = "grp:alt_shift_toggle, caps:escape, ctrl:swap_lalt_lctl, altwin:swap_ralt_rwin",
+    kb_options = "grp:alt_shift_toggle,caps:escape,ctrl:swap_lalt_lctl,altwin:swap_ralt_rwin",
 
     repeat_delay = 200,
     repeat_rate = 40,
@@ -18,6 +18,3 @@ hl.config({
     },
   },
 })
-
-hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
-hl.gesture({ fingers = 4, direction = "vertical", action = "workspace" })

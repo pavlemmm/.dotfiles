@@ -115,6 +115,7 @@
   programs.dux-files.enable = true;
   programs.dux-search.enable = true;
 
+  programs.gamemode.enable = true;
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;

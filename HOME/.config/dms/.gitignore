@@ -1,3 +1,6 @@
 /.firstlaunch
 /.changelog-*
 /plugins/
+/themes/
+/monitors.json
+/plugins.lock.json

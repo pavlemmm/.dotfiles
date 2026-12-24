@@ -1,47 +1,69 @@
 local prog = require("modules/programs")
+local focus = require("actions/focus")
+local moveToWorkspace = require("actions/move_to_workspace")
+local dms = require("actions/dms")
+
 local mainMod = "SUPER"
 
 -- Launchers
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(prog.terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(prog.browser))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(prog.fileManager))
 
--- Noctalia Shell IPC
-local function noctalia(cmd)
-  return "noctalia msg " .. cmd
-end
+-- Dux Modular Shell
+hl.bind(mainMod .. " + A", dms("launcher toggle"))
+hl.bind(mainMod .. " + O", dms("hypr toggleOverview"))
+hl.bind(mainMod .. " + T", dms("night toggle"))
+hl.bind(mainMod .. " + V", dms("clipboard toggle"))
+hl.bind(mainMod .. " + ESCAPE", dms("powermenu toggle"))
+hl.bind(mainMod .. " + SEMICOLON", dms("control-center toggle"))
 
--- Launchers
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctalia("panel-toggle launcher")))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(noctalia("nightlight-toggle")))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctalia("panel-toggle clipboard")))
-hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(noctalia("panel-toggle session")))
-hl.bind(mainMod .. " + SEMICOLON", hl.dsp.exec_cmd(noctalia("panel-toggle control-center")))
-hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd(noctalia("panel-toggle launcher /emo")))
+-- Screenshots
+hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"))                   -- selection
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("dms screenshot full"))      -- monitor
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("dms screenshot window"))     -- window
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("dms screenshot all")) -- all monitors
 
 -- Media/Volume
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(noctalia("volume-up")), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(noctalia("volume-down")), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd(noctalia("volume-mute")), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(noctalia("media toggle")), { locked = true })
+hl.bind("XF86AudioMicMute", dms("audio micmute"))
+hl.bind(mainMod .. " + M", dms("audio micmute"))
+hl.bind("XF86AudioRaiseVolume", dms("audio increment 5"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", dms("audio decrement 5"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", dms("audio mute"), { locked = true })
+hl.bind("XF86AudioPlay", dms("mpris playPause"), { locked = true })
 
 -- Window Controls
+hl.bind(mainMod .. " + TAB", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + G", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + G", focus.toggleFloating)
 
 -- Workspace navigation
-for i = 1, 9 do
-  hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
-  hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+hl.bind(mainMod .. " + D", hl.dsp.focus({ workspace = "-1" }))
+hl.bind(mainMod .. " + F", hl.dsp.focus({ workspace = "+1" }))
+
+hl.bind(mainMod .. " + SHIFT + D", moveToWorkspace("-1"))
+hl.bind(mainMod .. " + SHIFT + F", moveToWorkspace("+1"))
+
+for i = 1, 10 do
+  local key = i % 10
+  hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+  hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
-hl.bind(mainMod .. " + 0", hl.dsp.focus({ workspace = 10 }))
-hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
+
+-- Special workspace (scratchpad)
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scrolling Layout
+hl.bind(mainMod .. " + bracketleft", hl.dsp.window.move({ direction = "l", group_aware = true }))
+hl.bind(mainMod .. " + bracketright", hl.dsp.window.move({ direction = "r", group_aware = true }))
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "l" }))
-hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "d" }))
-hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "u" }))
+hl.bind(mainMod .. " + J", focus.down)
+hl.bind(mainMod .. " + K", focus.up)
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "r" }))
+hl.bind(mainMod .. " + N", hl.dsp.layout("fit expand"))
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.layout("swapcol l"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }))
@@ -49,28 +71,18 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.layout("swapcol r"))
 hl.bind(mainMod .. " + SPACE", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + EQUAL", hl.dsp.layout("colresize +conf"))
 hl.bind(mainMod .. " + MINUS", hl.dsp.layout("colresize -conf"))
-hl.bind(mainMod .. " + I", hl.dsp.layout("center"))
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.layout("center"))
 
-local centerFocus = true
-hl.bind(mainMod .. " + CTRL + I", function()
-  centerFocus = not centerFocus
-  hl.config({ scrolling = { focus_fit_method = centerFocus and 0 or 1 } })
-  if centerFocus then
-    hl.dispatch(hl.dsp.layout("center"))
-  end
-end)
+hl.bind(mainMod .. " + I", focus.toggleCenter)
 
--- HyprExpo is optional and must be loaded separately.
-for _, plugin in ipairs(hl.get_loaded_plugins()) do
-  if plugin.name == "hyprexpo" then
-    local expo = hl.plugin.hyprexpo
-    hl.bind(mainMod .. " + O", function() expo.expo("toggle") end)
-    expo.gesture({ fingers = 3, direction = "up", action = "expo" })
-    expo.gesture({ fingers = 3, direction = "down", action = "cancel" })
-    break
-  end
-end
+-- Scroll through existing workspaces with mainMod + scroll
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Mouse
+-- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Touchpad controls
+hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
+hl.gesture({ fingers = 4, direction = "vertical", action = "workspace" })

@@ -10,7 +10,7 @@
     "defaultSort": "name",
     "defaultSortDescending": false,
     "defaultView": "list",
-    "density": "comfortable",
+    "density": "dense",
     "displayFontFamily": "",
     "dragAction": "auto",
     "enableRippleEffects": true,

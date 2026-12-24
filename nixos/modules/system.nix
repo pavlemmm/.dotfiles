@@ -48,18 +48,9 @@
   };
 
   # Deduplicate identical files in /nix/store
-  nix.optimise = {
-    automatic = true;
-    dates = [ "weekly" ];
-  };
-
   nix.settings.auto-optimise-store = true;
 
-  # Automatic updating
-  system.autoUpgrade = {
-    enable = true;
-    dates = "weekly";
-  };
+  services.fwupd.enable = true;
 
   ############################################################
   # Nix configuration

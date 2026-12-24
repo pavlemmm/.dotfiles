@@ -135,7 +135,8 @@ alias c='clear'
 # NixOS
 alias ns='sudo nixos-rebuild switch --flake /etc/nixos\#$(hostname)'
 alias nc='nvim /etc/nixos/'
-alias nf='cd /etc/nixos/ && nix flake update'
+alias nf='(cd /etc/nixos && nix flake update)'
+alias nixup='nf && ns'
 
 ########################################
 # YAZI FILE MANAGER INTEGRATION

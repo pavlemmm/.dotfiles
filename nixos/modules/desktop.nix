@@ -2,37 +2,6 @@
 
 {
   ############################################################
-  # X11 configuration and input
-  ############################################################
-
-  services.xserver = {
-    enable = true;
-    videoDrivers = [ "amdgpu" ];
-
-    xkb = {
-      layout = "us,rs,rs";
-      variant = ",latin,";
-      options = "grp:alt_shift_toggle,caps:escape,ctrl:swap_lalt_lctl,altwin:swap_ralt_rwin";
-    };
-
-    autoRepeatInterval = 25; # Interval between repeats (ms)
-    autoRepeatDelay = 200; # Delay before repeat (ms)
-  };
-
-  services.libinput = {
-    # Enable touchpad support (enabled default in most desktopManager).
-    enable = true;
-    mouse = {
-      accelProfile = "flat";
-      accelSpeed = "0.0";
-    };
-  };
-
-  # For battery info
-  #services.power-profiles-daemon.enable = true;
-  #services.upower.enable = true;
-
-  ############################################################
   # Display manager
   ############################################################
 
@@ -60,7 +29,10 @@
   # programs.sway.enable = true;
 
   # Enable the Hyprland Window Manager
-  programs.hyprland.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
 
   # Enable the Niri Window Manager
   # programs.niri.enable = true;
@@ -85,13 +57,15 @@
   ############################################################
 
   environment.sessionVariables = {
-    # Apps fix to use wayland
-    QT_QPA_PLATFORM = "wayland;xcb"; # Qt apps
-    GDK_BACKEND = "wayland,x11"; # GTK apps
-    ELECTRON_OZONE_PLATFORM_HINT = "wayland"; # Electron
-    MOZ_ENABLE_WAYLAND = "1"; # Firefox
-    NIXOS_OZONE_WL = "1"; # Electron
-    _JAVA_AWT_WM_NONREPARENTING = "1"; # Java GUI fix
+    TERMINAL = "wezterm";
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+    BROWSER = "brave-origin";
+
+    # Enforce wayland for qt, gdk, electron
+    QT_QPA_PLATFORM = "wayland;xcb";
+    GDK_BACKEND = "wayland,x11";
+    NIXOS_OZONE_WL = "1";
   };
 
   ############################################################
@@ -115,6 +89,22 @@
   # services.tailscale.enable = true;
 
   ############################################################
+  # Services for WMs
+  ############################################################
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
+
+  # Power Managment
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
+
+  # Keyring
+  services.gnome.gnome-keyring.enable = true;
+
+  ############################################################
   # Other services
   ############################################################
 
@@ -123,7 +113,4 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
-
-  # Keyring
-  services.gnome.gnome-keyring.enable = true;
 }
