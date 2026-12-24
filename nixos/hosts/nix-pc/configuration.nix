@@ -8,6 +8,7 @@
     ../../modules/core.nix
     ../../modules/system.nix
     ../../modules/desktop.nix
+    # ../../modules/hyprexpo.nix
     ../../modules/packages.nix
   ];
 

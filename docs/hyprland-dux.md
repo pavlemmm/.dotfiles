@@ -35,7 +35,15 @@ Plus označava taster `=` / `+`. Drži taster za ponavljanje promena u pikselima
 
 `actions/column_group.lua` koristi redosled iz `window.layout.column.windows`. Ako kolona već sadrži grupe, Win + Tab spaja njihove tabove u jednu grupu. Pri razgrupisavanju svaki tab dobija svoj red. Ranije podešene visine i granice između starih grupa se ne pamte. Za samostalan prozor ostaje ugrađeni `group.toggle()`.
 
-Za pregled workspace-ova koristimo Dux. Sesija je prestala da odgovara tokom učitavanja HyprExpo-a. Uzrok nije potvrđen, a plugin je uklonjen iz konfiguracije.
+## HyprExpo kao opcija
+
+Podrazumevani pregled ostaje Dux. Polazni commit pre eksperimenta je `50a79fb`. Pri ranijem učitavanju plugina u aktivnu sesiju Hyprland je prestao da odgovara. Uzrok nije potvrđen.
+
+Na Hyprlandu 0.57.2 je u zasebnoj ugnježdenoj sesiji testiran HyprExpo v0.57.2+1. Prošlo je svih pet testova paketa. Pozivi funkcija za Win + O i tastere 6, 0 i 1 prebacili su test sesiju na workspace 6, 10 i 1. Svaki izbor je vratio uobičajene prečice. Glavna sesija sa stvarnim prozorima nije testirana.
+
+Za scrolling layout u `actions/overview.lua` ostavi `overview_mode = "grid"`. Režim `auto` u testu nije otvorio traženu mrežu. Mreža 5 × 2 koristi apsolutne brojeve 1–10. Opcija `cross_monitor = 1` uključuje i druge monitore, ali isključuje prevlačenje prozora između polja pregleda.
+
+Za uključivanje na desktopu otkomentariši import `../../modules/hyprexpo.nix` u `nixos/hosts/nix-pc/configuration.nix`, pokreni `ns` i ponovo se prijavi. Za povratak na Dux zakomentariši import, ponovi rebuild i prijavu. Posle promene verzije Hyprlanda prvo proveri kompatibilnost u zasebnoj sesiji.
 
 ## Prva prijava na drugom računaru
 

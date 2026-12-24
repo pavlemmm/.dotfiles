@@ -4,6 +4,7 @@ local focus = require("actions/focus")
 local window = require("actions/window")
 local moveToWorkspace = require("actions/move_to_workspace")
 local dms = require("actions/dms")
+local overview = require("actions/overview")
 
 local mainMod = "SUPER"
 
@@ -14,7 +15,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(prog.fileManager))
 
 -- Dux Modular Shell
 hl.bind(mainMod .. " + A", dms("launcher toggle"))
-hl.bind(mainMod .. " + O", dms("hypr toggleOverview"))
+hl.bind(mainMod .. " + O", overview)
 hl.bind(mainMod .. " + T", dms("night toggle"))
 hl.bind(mainMod .. " + V", dms("clipboard toggle"))
 hl.bind(mainMod .. " + ESCAPE", dms("powermenu toggle"))
