@@ -1,5 +1,7 @@
 local prog = require("modules/programs")
+local toggleColumn = require("actions/column_group")
 local focus = require("actions/focus")
+local window = require("actions/window")
 local moveToWorkspace = require("actions/move_to_workspace")
 local dms = require("actions/dms")
 
@@ -33,18 +35,20 @@ hl.bind("XF86AudioMute", dms("audio mute"), { locked = true })
 hl.bind("XF86AudioPlay", dms("mpris playPause"), { locked = true })
 
 -- Window Controls
-hl.bind(mainMod .. " + TAB", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + TAB", toggleColumn)
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+
+-- Floating
 hl.bind(mainMod .. " + G", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + G", focus.toggleFloating)
+hl.bind(mainMod .. " + R", focus.toggleFloating)
 
 -- Workspace navigation
-hl.bind(mainMod .. " + D", hl.dsp.focus({ workspace = "-1" }))
-hl.bind(mainMod .. " + F", hl.dsp.focus({ workspace = "+1" }))
+hl.bind(mainMod .. " + D", hl.dsp.focus({ workspace = "+1" }))
+hl.bind(mainMod .. " + F", hl.dsp.focus({ workspace = "-1" }))
 
-hl.bind(mainMod .. " + SHIFT + D", moveToWorkspace("-1"))
-hl.bind(mainMod .. " + SHIFT + F", moveToWorkspace("+1"))
+hl.bind(mainMod .. " + SHIFT + D", moveToWorkspace("+1"))
+hl.bind(mainMod .. " + SHIFT + F", moveToWorkspace("-1"))
 
 for i = 1, 10 do
   local key = i % 10
@@ -63,14 +67,18 @@ hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "l" }))
 hl.bind(mainMod .. " + J", focus.down)
 hl.bind(mainMod .. " + K", focus.up)
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "r" }))
-hl.bind(mainMod .. " + N", hl.dsp.layout("fit expand"))
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.layout("swapcol l"))
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.layout("swapcol r"))
+hl.bind(mainMod .. " + N", hl.dsp.layout("fit visible")) -- fit all visible windows, used for fast 50/50
+-- hl.bind(mainMod .. " + N", hl.dsp.layout("fit expand"))
+window.bindMove(mainMod .. " + SHIFT + H", -1, 0, hl.dsp.layout("swapcol l"))
+window.bindMove(mainMod .. " + SHIFT + J", 0, 1, hl.dsp.window.move({ direction = "d" }))
+window.bindMove(mainMod .. " + SHIFT + K", 0, -1, hl.dsp.window.move({ direction = "u" }))
+window.bindMove(mainMod .. " + SHIFT + L", 1, 0, hl.dsp.layout("swapcol r"))
+
+-- Width with Super, height with Super + Shift
+window.bindResize(mainMod, "EQUAL", 1)
+window.bindResize(mainMod, "MINUS", -1)
+
 hl.bind(mainMod .. " + SPACE", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
-hl.bind(mainMod .. " + EQUAL", hl.dsp.layout("colresize +conf"))
-hl.bind(mainMod .. " + MINUS", hl.dsp.layout("colresize -conf"))
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.layout("center"))
 
 hl.bind(mainMod .. " + I", focus.toggleCenter)

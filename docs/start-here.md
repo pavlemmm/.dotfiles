@@ -1,8 +1,24 @@
-# Dotfiles handoff
+# Dotfiles
 
-Open the `docs` directory as an Obsidian vault, or read these Markdown files directly from Git. Start here when continuing this repository from another device or another Codex chat.
+Otvori `docs/` kao Obsidian vault. Ova beleška je polazna tačka za rad na računaru i nastavak posla u novom razgovoru.
 
-- [[branches-and-devices|Branches and devices]] explains which branch to use and how shared changes reach the laptop.
-- [[current-setup|Current setup]] records the machine-specific choices and the work that still needs checking.
+## Šta želiš da uradiš?
 
-Before making changes, run `git status --short --branch` and check for local edits. Read the actual config before relying on these notes. Update the notes when a decision changes or a task is left unfinished, and keep account data, keyring contents, and credentials out of them.
+| Zadatak | Beleška |
+| --- | --- |
+| Proveri šta koristi desktop i kako se ažurira | [[current-setup\|Trenutni sistem]] |
+| Podesi prozore, prečice ili monitore | [[hyprland-dux\|Hyprland i Dux]] |
+| Dodaj laptop u isti flake | [[nixos-hosts\|NixOS na više računara]] |
+| Prenesi izmene između računara | [[branches-and-devices\|Git grane i uređaji]] |
+
+## Moji vodiči
+
+- [[nixos-guide|NixOS instalacija]]
+- [[arch-guide|Arch instalacija]]
+- [[good-practice-guide|Praktični saveti]]
+
+## Kako održavamo beleške
+
+Ovde čuvamo odluke, razloge, proverene komande i otvorena pitanja. Pre izmene pročitaj relevantnu belešku, proveri `git status --short --branch` i uporedi je sa stvarnom konfiguracijom. Posle izmene ažuriraj odgovarajuću belešku. Razlikuj ono što je zapisano u repozitorijumu od onoga što je već aktivirano i testirano.
+
+Ne dodaj zasebne `AGENTS.md` fajlove za ove beleške. Tri lična vodiča iznad ostaju u izvornom obliku. Dopune piši u povezanim beleškama. Ne upisuj lozinke, tokene ni sadržaj keyringa.

@@ -1,37 +1,35 @@
 local focus = {}
 
-local function focusRowOrTab(direction, tab)
+local function rowOrTab(direction, tab)
+  local row = hl.dsp.focus({ direction = direction })
   return function()
     local window = hl.get_active_window()
-    if window and window.group then
-      if window.group.size > 1 then hl.dispatch(tab) end
-    else
-      hl.dispatch(hl.dsp.focus({ direction = direction }))
+    local group = window and window.group
+    if not group then
+      hl.dispatch(row)
+    elseif group.size > 1 then
+      hl.dispatch(tab)
     end
   end
 end
 
-focus.down = focusRowOrTab("d", hl.dsp.group.next())
-focus.up = focusRowOrTab("u", hl.dsp.group.prev())
+focus.down = rowOrTab("d", hl.dsp.group.next())
+focus.up = rowOrTab("u", hl.dsp.group.prev())
+
+local floating = hl.dsp.window.cycle_next({ floating = true, tiled = false })
+local tiled = hl.dsp.window.cycle_next({ floating = false, tiled = true })
 
 function focus.toggleFloating()
   local window = hl.get_active_window()
-  if not window then return end
-
-  hl.dispatch(hl.dsp.window.cycle_next({
-    floating = not window.floating,
-    tiled = window.floating,
-  }))
+  if window then hl.dispatch(window.floating and tiled or floating) end
 end
 
-local centerFocus = true
+local center = hl.dsp.layout("center")
 
 function focus.toggleCenter()
-  centerFocus = not centerFocus
-  hl.config({ scrolling = { focus_fit_method = centerFocus and 0 or 1 } })
-  if centerFocus then
-    hl.dispatch(hl.dsp.layout("center"))
-  end
+  local enable = hl.get_config("scrolling.focus_fit_method") ~= 0
+  hl.config({ scrolling = { focus_fit_method = enable and 0 or 1 } })
+  if enable then hl.dispatch(center) end
 end
 
 return focus

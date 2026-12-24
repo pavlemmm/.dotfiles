@@ -1,3 +1,9 @@
+hl.window_rule({
+  name = "round-floating-windows",
+  match = { float = true, fullscreen = false },
+  rounding = 12,
+})
+
 -- Prevent applications from maximizing themselves
 hl.window_rule({
   name = "suppress-maximize-events",

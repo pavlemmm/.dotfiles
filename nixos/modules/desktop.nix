@@ -43,12 +43,7 @@
   ############################################################
 
   xdg.portal = {
-    enable = true;
-    # wlr.enable = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      # xdg-desktop-portal-gnome
-    ];
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
     config.common.default = [ "gtk" ];
   };
 
@@ -100,6 +95,9 @@
   # Power Managment
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
+
+  # GIO mounts and phone access. GVFS also enables UDisks2.
+  services.gvfs.enable = true;
 
   # Keyring
   services.gnome.gnome-keyring.enable = true;

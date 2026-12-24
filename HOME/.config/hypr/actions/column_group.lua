@@ -1,66 +1,76 @@
--- Hyprland scrolling exposes one window per row, in top-to-bottom order.
+-- Scrolling exposes each row as a window or the selected tab of a group.
+local toggle = hl.dsp.group.toggle()
+local consume = hl.dsp.layout("consume")
+local selectFirst = hl.dsp.group.active({ index = 1 })
+
 local function column(window)
   local layout = window.layout
   return layout and layout.column
 end
 
-local function groupRows(rows, active)
-  -- Don't merge an existing tab group into another one.
-  for _, window in ipairs(rows) do
-    if window.group then return end
+local function collapse(rows, active)
+  -- Keep the focused row as the anchor. Hyprland can merge entire groups.
+  for _, row in ipairs(rows) do
+    local group = row.group
+    if group and (group.locked or group.denied) then return end
   end
 
-  hl.dispatch(hl.dsp.group.toggle())
+  if not active.group then hl.dispatch(toggle) end
   local group = active.group
   if not group or group.locked or group.denied then return end
 
-  local selected = 1
-  for i, window in ipairs(rows) do
-    if window == active then
-      selected = i
+  local index = 1
+  for _, row in ipairs(rows) do
+    if row == active then
+      index = group.size + 1
     else
-      -- Insert earlier rows before the active window, later rows after it.
-      group:add(window, i)
+      local count = row.group and row.group.size or 1
+      group:add(row, index)
+      index = index + count
     end
   end
-  if group.size > 1 then
-    hl.dispatch(hl.dsp.group.active({ window = group.current, index = selected }))
-    hl.dispatch(hl.dsp.focus({ window = active }))
+  for i, tab in ipairs(group.members) do
+    if tab == active then
+      hl.dispatch(hl.dsp.group.active({ window = group.current, index = i }))
+      break
+    end
   end
+  hl.dispatch(hl.dsp.focus({ window = active }))
 end
 
-local function restoreRows(group, active)
+local function expand(group, active, index)
   if group.locked or group.denied then return end
   local members = group.members
+  hl.dispatch(selectFirst)
   local first = members[1]
-  if #members > 1 then
-    hl.dispatch(hl.dsp.group.active({ index = 1 }))
-  end
 
-  -- Removing a tab creates a new column after the focused one. Consume
-  -- only that exact window, keeping the original column and its width.
+  -- Detached tabs land immediately to the right of the focused group.
+  -- Consume only the verified tab, never an unrelated neighbouring column.
   for i = 2, #members do
     if hl.get_active_window() ~= first then return end
-    local window = members[i]
-    group:remove(window)
-    local base, nextCol = column(first), column(window)
-    if not base or not nextCol or nextCol.index ~= base.index + 1
-      or #nextCol.windows ~= 1 or nextCol.windows[1] ~= window
-      or hl.get_active_window() ~= first then return end
-    hl.dispatch(hl.dsp.layout("consume"))
+    local tab = members[i]
+    group:remove(tab)
+    local nextCol = column(tab)
+    if not nextCol or nextCol.index ~= index + 1 or #nextCol.windows ~= 1
+      or nextCol.windows[1] ~= tab or hl.get_active_window() ~= first then return end
+    hl.dispatch(consume)
   end
-  if group.size == 1 then group:remove(first) end
+  if group.size == 1 then hl.dispatch(toggle) end
   hl.dispatch(hl.dsp.focus({ window = active }))
 end
 
 return function()
   local active = hl.get_active_window()
-  if not active or active.floating or active.fullscreen ~= 0 then return end
+  if not active then return end
   local col = column(active)
-  if not col then return end
-  if active.group then
-    restoreRows(active.group, active)
-  else
-    groupRows(col.windows, active)
+  local group = active.group
+  if not col or (#col.windows == 1 and (not group or group.size == 1)) then
+    hl.dispatch(toggle)
+  elseif active.fullscreen == 0 then
+    if #col.windows > 1 then
+      collapse(col.windows, active)
+    elseif group then
+      expand(group, active, col.index)
+    end
   end
 end

@@ -1,15 +1,36 @@
-# Current setup
+# Trenutni sistem
 
-## NixOS and symlinks
+[[start-here|Početna]] · [[nixos-hosts|Plan za laptop]] · [[hyprland-dux|Hyprland i Dux]]
 
-- The existing NixOS flake has one host, `nix-pc`, whose hardware and suspend settings are for the Inspiron laptop. The workstation's NixOS host and hardware settings still need to be identified on that machine. Check those before rebuilding it with this repo.
-- On the laptop, `/etc/nixos` links to the repository's `nixos` directory. The active Hyprland and Dux config directories link into `HOME/.config` in the same checkout. Switching branches can affect files read by the running session.
-- Keep GNOME Keyring. The current Niri module supplies it. When Niri is removed, explicitly enable `services.gnome.gnome-keyring.enable` and verify unlock with greetd.
+## Desktop · nix-pc
 
-## Hyprland and Dux
+Na grani `main` flake definiše jedan host, `nix-pc`. Dux Greeter pokreće Hyprland. XWayland ostaje dostupan za starije aplikacije.
 
-- The laptop-specific Hyprland setting is `HDMI-A-1` mirroring `eDP-1`. Its source is `HOME/.config/hypr/modules/outputs.lua`. Check the actual output names on each machine before changing monitor rules.
-- The laptop also had uncommitted Dux-generated Hyprland configuration while this branch split was set up. If the mirror fails, inspect whether the active `hyprland.lua` also loads `dms.outputs` after the manual monitor rules. Dux can write its own rules for the same connector.
-- On a new machine, run `dms plugins restore` after linking the Dux config. Git tracks the plugin lockfile and the settings. Dux keeps its installed plugin checkouts and first-run markers locally.
-- The Dux shell uses `HOME/.config/dms/settings.json` through the directory symlink. UI changes can appear as Git diffs. Review them before committing and keep workstation-specific preferences off the laptop unless they are meant to be shared.
-- The branch split is a trial. Existing local changes to Hyprland, Dux, Niri, Sway, NixOS, and the linking script were already present. Check `git status` on the laptop to see what is still local before assuming another clone has it.
+| Aktivna putanja | Odredište u repozitorijumu |
+| --- | --- |
+| `/etc/nixos` | `nixos/` |
+| `~/.config/hypr` | `HOME/.config/hypr/` |
+| `~/.config/dms` | `HOME/.config/dms/` |
+
+Zbog ovih linkova preuzimanje izmena može odmah promeniti konfiguraciju aktivne sesije. Pre toga proveri [[branches-and-devices|lokalne izmene]].
+
+## Ažuriranje sistema
+
+| Zsh komanda | Efekat |
+| --- | --- |
+| `ns` | Gradi i aktivira konfiguraciju za trenutni hostname sa postojećim `flake.lock`. |
+| `nf` | Ažurira ulaze u `flake.lock`. Sistem ostaje nepromenjen do rebuilda. |
+| `nixup` | Pokreće `nf`, a zatim `ns` ako je ažuriranje uspelo. |
+
+Kada testiraš promenu konfiguracije, prvo koristi `ns`. Tako možeš lakše da utvrdiš da li problem dolazi od izmene ili od nove verzije paketa.
+
+## Šta Dux koristi
+
+Podešavanja ispod su u `nixos/modules/desktop.nix`. Posle rebuilda proveri aktivne servise ako neka kontrola nedostaje.
+
+- **Bluetooth** koristi BlueZ. `powerOnBoot = false` ostavlja uključivanje adaptera korisniku.
+- **Profili napajanja** dolaze iz `power-profiles-daemon`. UPower daje podatke o baterijama koje sistem otkrije.
+- **Diskovi i telefoni** koriste UDisks2 za montiranje diskova i GVFS za GIO lokacije, uključujući MTP i mrežne foldere. GVFS i fwupd već uključuju UDisks2.
+- **GNOME Keyring** je eksplicitno uključen. Ako se posle prijave ponovo traži lozinka, proveri otključavanje keyringa kroz greetd i PAM.
+
+GNOME je ranije uključivao deo ovih servisa. Zadržavamo pojedinačne servise kako bi radili i bez cele GNOME sesije.

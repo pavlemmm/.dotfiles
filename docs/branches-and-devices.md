@@ -1,32 +1,20 @@
-# Branches and devices
+# Git grane i uređaji
 
-| Branch | Purpose |
-| --- | --- |
-| `workstation` | Shared baseline and the workstation checkout |
-| `laptop` | Follows `workstation` and adds laptop-specific settings |
-| `main` | Original branch, kept as a reference during the trial |
+[[start-here|Početna]] · [[nixos-hosts|NixOS na više računara]]
 
-Make changes that both machines should receive on `workstation`. Laptop-specific changes go on `laptop`, including the external display mirror. Keep laptop-only commits small so it is easy to review what differs. The workstation monitor layout also lives on the baseline, so changes to that layout can overlap with the laptop's rules.
+Za sve računare koristimo jednu granu, `main`, koja prati `origin/main`. Nastavlja istoriju grane `workstation`. Grana `laptop` je obrisana bez spajanja.
 
-Once the branches are published with upstreams on `origin`, update the workstation with:
+## Sinhronizacija
+
+Prvo proveri lokalne izmene, posebno podešavanja koja Dux upisuje kroz interfejs.
 
 ```sh
-git switch workstation
-git pull --ff-only
+git status --short --branch
+git diff
 ```
 
-On the laptop, start with a clean working tree and run:
+Kada si na grani `main` i radno stablo je čisto, preuzmi objavljene izmene sa `git pull --ff-only`.
 
-```sh
-git switch laptop
-git pull --ff-only
-git merge origin/workstation
-```
+## Laptop
 
-The pull updates the laptop branch from its own upstream and fetches the shared branch in a standard clone. The merge brings in shared commits. Resolve overlapping monitor or Dux changes against the intended settings for the laptop. After integrating and testing, push `laptop` if you want the updated branch available on another machine.
-
-```sh
-git diff workstation...laptop
-```
-
-Run this with an up-to-date local `workstation` ref to see the laptop branch's changes since the branches diverged. Substitute `origin/workstation` if you are comparing against the published baseline.
+Konfiguraciju laptopa ćemo pripremiti zasebno u okviru iste grane. [[nixos-hosts|Plan za zajednički flake]] je predlog za kasnije. Pre aktivacije na laptopu proveri njegov hardver i lokalna pravila monitora.
